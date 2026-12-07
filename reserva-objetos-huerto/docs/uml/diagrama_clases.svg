@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 630" font-family="Arial, Helvetica, sans-serif" font-size="13">
+  <defs>
+    <marker id="abierta" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#333"/></marker>
+  </defs>
+  <rect width="1000" height="630" fill="#fff"/>
+  <text x="500" y="28" text-anchor="middle" font-size="17" font-weight="bold">Diagrama de clases – Object Pool</text>
+
+  <!-- ServicioReportes -->
+  <rect x="20" y="60" width="270" height="95" fill="#fff4d6" stroke="#333"/>
+  <text x="155" y="82" text-anchor="middle" font-weight="bold">ServicioReportes</text>
+  <text x="155" y="97" text-anchor="middle" font-style="italic" font-size="11">«consumidor / cliente»</text>
+  <line x1="20" y1="104" x2="290" y2="104" stroke="#333"/>
+  <text x="28" y="124" font-size="12">- reserva: ReservaConexiones</text>
+  <text x="28" y="142" font-size="12">+ generarReporte(nombre): String</text>
+
+  <!-- Reserva -->
+  <rect x="390" y="50" width="420" height="250" fill="#e3f0ff" stroke="#333"/>
+  <text x="600" y="72" text-anchor="middle" font-weight="bold">ReservaConexiones</text>
+  <text x="600" y="87" text-anchor="middle" font-style="italic" font-size="11">«pool / reserva de objetos»</text>
+  <line x1="390" y1="94" x2="810" y2="94" stroke="#333"/>
+  <g font-size="12">
+    <text x="400" y="112">- capacidad: int</text>
+    <text x="400" y="129">- esperaMaximaMs: long</text>
+    <text x="400" y="146">- permisos: Semaphore</text>
+    <text x="400" y="163">- libres: Deque&lt;ConexionBD&gt;</text>
+    <text x="400" y="180">- enUso: Set&lt;ConexionBD&gt;</text>
+    <text x="400" y="197">- creadas: int</text>
+  </g>
+  <line x1="390" y1="205" x2="810" y2="205" stroke="#333"/>
+  <g font-size="12" font-weight="bold" fill="#1b5e20">
+    <text x="400" y="223">+ adquirir(): ConexionBD</text>
+    <text x="400" y="240">+ devolver(conexion: ConexionBD): void</text>
+  </g>
+  <g font-size="12">
+    <text x="400" y="257">+ disponibles(): int / enUso(): int</text>
+    <text x="400" y="274">+ creadas(): int / capacidad(): int</text>
+  </g>
+
+  <!-- Excepcion -->
+  <rect x="70" y="200" width="250" height="80" fill="#fde8e8" stroke="#333"/>
+  <text x="195" y="224" text-anchor="middle" font-weight="bold" font-size="12">ReservaAgotadaException</text>
+  <line x1="70" y1="232" x2="320" y2="232" stroke="#333"/>
+  <text x="78" y="252" font-size="11">extends RuntimeException</text>
+  <text x="78" y="270" font-size="11">+ ReservaAgotadaException(msg)</text>
+
+  <!-- ConexionBD -->
+  <rect x="390" y="400" width="420" height="170" fill="#e6f7e6" stroke="#333"/>
+  <text x="600" y="422" text-anchor="middle" font-weight="bold">ConexionBD</text>
+  <text x="600" y="437" text-anchor="middle" font-style="italic" font-size="11">«recurso reutilizable (costoso de crear)»</text>
+  <line x1="390" y1="444" x2="810" y2="444" stroke="#333"/>
+  <g font-size="12">
+    <text x="400" y="462">- id: int</text>
+    <text x="400" y="479">- vecesUsada: int</text>
+    <text x="400" y="496">- usuariosSimultaneos: AtomicInteger</text>
+  </g>
+  <line x1="390" y1="504" x2="810" y2="504" stroke="#333"/>
+  <g font-size="12">
+    <text x="400" y="522">+ ConexionBD(id)</text>
+    <text x="400" y="539">+ ejecutarConsulta(consulta): String</text>
+    <text x="400" y="556">+ registrarUso() / id() / vecesUsada()</text>
+  </g>
+
+  <!-- Relaciones -->
+  <line x1="290" y1="105" x2="390" y2="105" stroke="#333" marker-end="url(#abierta)"/>
+  <text x="340" y="97" text-anchor="middle" font-size="11">adquiere / devuelve</text>
+  <line x1="390" y1="240" x2="320" y2="240" stroke="#333" stroke-dasharray="6,4" marker-end="url(#abierta)"/>
+  <text x="355" y="232" text-anchor="middle" font-size="11">«lanza»</text>
+  <line x1="600" y1="300" x2="600" y2="400" stroke="#333" marker-end="url(#abierta)"/>
+  <text x="610" y="350" font-size="11">administra 1..capacidad</text>
+  <polyline points="30,155 30,485 390,485" fill="none" stroke="#333" marker-end="url(#abierta)"/>
+  <text x="38" y="400" font-size="11">usa la conexión</text>
+  <text x="38" y="416" font-size="11">obtenida</text>
+
+  <text x="20" y="600" font-size="11">Sólida con flecha = asociación / uso; punteada con flecha = lanza excepción.</text>
+  <text x="20" y="616" font-size="11">Roles del patrón: Pool (ReservaConexiones), Recurso reutilizable (ConexionBD), Cliente (ServicioReportes).</text>
+</svg>
